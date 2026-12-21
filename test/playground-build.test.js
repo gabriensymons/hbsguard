@@ -30,6 +30,7 @@ test("playground builds as a static site", () => {
     "THIRD_PARTY_NOTICES.md",
     "assets/hbsguard-logo.svg",
     "assets/hbsguard-logo-dark.svg",
+    "assets/hbsguard-og.png",
   ]) {
     assert.equal(
       fs.existsSync(path.join(OUTPUT_DIR, relativePath)),
@@ -42,6 +43,10 @@ test("playground builds as a static site", () => {
   const html = fs.readFileSync(path.join(OUTPUT_DIR, "index.html"), "utf8");
   assert.doesNotMatch(bundle, /require\(["']node:/u);
   assert.match(html, /<div id="source-editor"><\/div>/u);
+  assert.match(
+    html,
+    /property="og:image" content="https:\/\/gabriensymons\.github\.io\/hbsguard\/assets\/hbsguard-og\.png"/u
+  );
   assert.doesNotMatch(html, /id="source-editor"[^>]+aria-label/u);
   assert.doesNotMatch(html, /line-numbers|<textarea[^>]+id="source-editor"/u);
 
